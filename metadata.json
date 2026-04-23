@@ -1,0 +1,8 @@
+{
+  "name": "Car-Care",
+  "description": "Professional car management app for fuel logs, maintenance tracking with smart notifications and visualization.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": []
+}

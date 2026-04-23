@@ -1,0 +1,56 @@
+{
+  "entities": {
+    "Vehicle": {
+      "title": "Vehicle Settings",
+      "description": "User's vehicle configuration and current mileage",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["gasoline", "diesel", "ev"] },
+        "condition": { "type": "string", "enum": ["normal", "severe"] },
+        "currentMileage": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "condition", "currentMileage"]
+    },
+    "FuelLog": {
+      "title": "Fuel Log",
+      "description": "Records of fuel purchases and mileage",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "amount": { "type": "number" },
+        "price": { "type": "number" },
+        "mileage": { "type": "number" }
+      },
+      "required": ["userId", "date", "amount", "price", "mileage"]
+    },
+    "Maintenance": {
+      "title": "Maintenance Record",
+      "description": "History of maintenance performed",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "itemName": { "type": "string" },
+        "lastServiceDate": { "type": "string", "format": "date" },
+        "lastServiceMileage": { "type": "number" }
+      },
+      "required": ["userId", "itemName", "lastServiceDate", "lastServiceMileage"]
+    }
+  },
+  "firestore": {
+    "vehicles/{vehicleId}": {
+      "schema": "Vehicle",
+      "description": "Stores individual vehicle settings"
+    },
+    "fuelLogs/{logId}": {
+      "schema": "FuelLog",
+      "description": "Stores fuel log entries"
+    },
+    "maintenanceRecords/{recordId}": {
+      "schema": "Maintenance",
+      "description": "Stores maintenance history records"
+    }
+  }
+}
